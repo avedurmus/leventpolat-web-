@@ -1058,3 +1058,81 @@ textarea.form-input:not(:placeholder-shown) ~ .form-label {
     text-align: center;
   }
 }
+
+/* --- Download Grid & Cards --- */
+.download-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.download-card-item {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  background: rgba(17, 26, 46, 0.4);
+}
+
+.download-card-text {
+  flex: 1;
+}
+
+.download-card-text h3 {
+  font-size: 1.4rem;
+  color: var(--color-text-light);
+  margin-bottom: 0.8rem;
+}
+
+.download-card-text p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  min-height: 4.5rem;
+}
+
+.small-mockup {
+  width: 140px;
+  height: 190px;
+  padding: 1rem;
+  flex-shrink: 0;
+}
+
+.small-mockup .pdf-mockup-header {
+  font-size: 0.55rem;
+}
+
+.small-mockup .pdf-mockup-title {
+  font-size: 0.75rem;
+  margin-top: 1rem;
+  line-height: 1.2;
+}
+
+.small-mockup .pdf-mockup-footer {
+  font-size: 0.45rem;
+  padding-top: 0.5rem;
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .download-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .download-card-text p {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .download-card-item {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .small-mockup {
+    margin-top: 1rem;
+  }
+}
