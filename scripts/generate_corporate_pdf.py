@@ -405,7 +405,7 @@ def build_corporate_pdf(output_path):
         ],
         [
             Paragraph("<b>E-Posta:</b>", body_style),
-            Paragraph("avleventpolat@gmail.com  |  Web: www.levenpolat.com.tr", body_style)
+            Paragraph("avleventpolat@gmail.com  |  Web: www.leventpolat.com.tr", body_style)
         ]
     ]
     
