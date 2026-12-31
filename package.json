@@ -1,0 +1,7 @@
+{
+  "name": "leventpolat-web",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "^11.4.1"
+  }
+}

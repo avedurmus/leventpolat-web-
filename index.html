@@ -426,28 +426,36 @@
           <form id="contact-form" onsubmit="handleFormSubmit(event)">
             <div class="form-group">
               <input type="text" id="form-name" class="form-input" placeholder=" " required>
-              <label for="form-name" class="form-label">Ad Soyad / Yetkili Kişi</dt>
+              <label for="form-name" class="form-label">Ad Soyad / Yetkili Kişi</label>
             </div>
             
             <div class="form-group">
               <input type="text" id="form-company" class="form-input" placeholder=" " required>
-              <label for="form-company" class="form-label">Şirket Ünvanı</dt>
+              <label for="form-company" class="form-label">Şirket Ünvanı</label>
             </div>
             
             <div class="form-group">
               <input type="email" id="form-email" class="form-input" placeholder=" " required>
-              <label for="form-email" class="form-label">E-Posta Adresi</dt>
+              <label for="form-email" class="form-label">E-Posta Adresi</label>
             </div>
             
             <div class="form-group">
               <input type="tel" id="form-phone" class="form-input" placeholder=" " required>
-              <label for="form-phone" class="form-label">Telefon Numarası</dt>
+              <label for="form-phone" class="form-label">Telefon Numarası</label>
             </div>
             
             <div class="form-group">
               <textarea id="form-message" class="form-input" placeholder=" " required></textarea>
-              <label for="form-message" class="form-label">Şirketinizin Finansal Durumu ve Mesajınız</dt>
+              <label for="form-message" class="form-label">Şirketinizin Finansal Durumu ve Mesajınız</label>
             </div>
+            
+            <div style="position: absolute; left: -9999px;" aria-hidden="true">
+              <input type="text" id="form-website" tabindex="-1" autocomplete="off">
+            </div>
+            
+            <p id="form-error" role="alert" hidden style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem; padding: 1rem; border: 1px solid #b45309; border-radius: 4px; color: var(--color-text-light);">
+              Başvurunuz gönderilemedi. Lütfen <a id="form-error-mail" href="mailto:avleventpolat@gmail.com" style="color: var(--color-gold-light); text-decoration: underline;">e-posta ile gönderin</a> veya <a href="tel:+902126604707" style="color: var(--color-gold-light); text-decoration: underline;">0 212 660 47 07</a> numaralı telefondan bize ulaşın.
+            </p>
             
             <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 4px;" id="form-submit-button">Ön Analiz Talebi Gönder</button>
           </form>
