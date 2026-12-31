@@ -94,7 +94,7 @@ function handleFormSubmit(event) {
       </svg>
       <h3 style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 1rem; color: var(--color-gold-light);">Başvurunuz Alınmıştır</h3>
       <p style="font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 2rem;">
-        Sayın ${name}, ${company} firması için konkordato ön analiz talebiniz başarıyla kaydedilmiştir. Av. Levent Polat ve Av. Emre Durmuş talebinizi inceleyerek en kısa sürede sizinle iletişime geçecektir.
+        Sayın ${name}, ${company} firması için konkordato ön analiz talebiniz başarıyla kaydedilmiştir. Av. Levent Polat talebinizi inceleyerek en kısa sürede sizinle iletişime geçecektir.
       </p>
       <button type="button" class="btn btn-secondary" onclick="resetForm()" style="font-size: 0.8rem; padding: 0.6rem 1.5rem;">Yeni Başvuru Gönder</button>
     </div>

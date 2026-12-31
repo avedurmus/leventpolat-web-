@@ -11,6 +11,10 @@ from reportlab.pdfbase.ttfonts import TTFont
 # --- Register Fonts with Turkish Character Support ---
 FONT_REGULAR_PATH = '/System/Library/Fonts/Supplemental/Arial.ttf'
 FONT_BOLD_PATH = '/System/Library/Fonts/Supplemental/Arial Bold.ttf'
+if not os.path.exists(FONT_REGULAR_PATH):
+    # Linux: Liberation Sans is metric-compatible with Arial
+    FONT_REGULAR_PATH = '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+    FONT_BOLD_PATH = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
 
 try:
     pdfmetrics.registerFont(TTFont('Arial', FONT_REGULAR_PATH))
@@ -52,7 +56,7 @@ def draw_later(canvas, doc):
     # Header
     canvas.setFont('Arial', 8)
     canvas.setFillColor(colors.HexColor('#64748B'))
-    canvas.drawString(54, doc.pagesize[1] - 36, "POLAT & DURMUŞ HUKUK & DANIŞMANLIK")
+    canvas.drawString(54, doc.pagesize[1] - 36, "LEVENT POLAT HUKUK & DANIŞMANLIK")
     canvas.drawRightString(doc.pagesize[0] - 54, doc.pagesize[1] - 36, "KURUMSAL TANITIM DOSYASI")
     
     # Header line (Gold)
@@ -180,7 +184,7 @@ def build_corporate_pdf(output_path):
         alignment=1,
         spaceAfter=6
     )
-    flowables.append(Paragraph("POLAT &amp; DURMUŞ", logo_style))
+    flowables.append(Paragraph("LEVENT POLAT", logo_style))
     
     logo_sub = ParagraphStyle(
         'CoverLogoSub',
@@ -201,7 +205,7 @@ def build_corporate_pdf(output_path):
     flowables.append(Spacer(1, 120))
     
     # Credentials at bottom
-    flowables.append(Paragraph("<b>Polat &amp; Durmuş Hukuk Bürosu</b><br/>Bağımsız Kurumsal Hukuk &amp; Arabuluculuk Hizmetleri", cover_meta_style))
+    flowables.append(Paragraph("<b>Levent Polat Hukuk Bürosu</b><br/>Bağımsız Kurumsal Hukuk &amp; Arabuluculuk Hizmetleri", cover_meta_style))
     flowables.append(Spacer(1, 10))
     flowables.append(Paragraph("İstanbul, 2026", cover_meta_style))
     
@@ -233,8 +237,8 @@ def build_corporate_pdf(output_path):
     flowables.append(Paragraph("Kurumsal Vizyonumuz ve Çalışma Prensiplerimiz", h1_style))
     
     p_vision_1 = (
-        "<b>• Business Odaklı Yaklaşım:</b> Kurucu ortaklarımızın ulusal ve uluslararası dev şirketlerin yönetim kurulları nezdinde "
-        "üstlendikleri avukatlık ve hukuk direktörlüğü birikimi sayesinde, hukuki süreçleri yalnızca teorik mevzuat düzeyinde değil, "
+        "<b>• Business Odaklı Yaklaşım:</b> Büromuzun ulusal ve uluslararası dev şirketlerin yönetim kurulları nezdinde "
+        "üstlendiği avukatlık ve hukuk direktörlüğü birikimi sayesinde, hukuki süreçleri yalnızca teorik mevzuat düzeyinde değil, "
         "ticari menfaatleri ve işletme lojistiğini gözeterek yönetiyoruz."
     )
     flowables.append(Paragraph(p_vision_1, body_style))
@@ -330,7 +334,7 @@ def build_corporate_pdf(output_path):
     flowables.append(Paragraph("Kurumsal Referanslarımız", h1_style))
     
     ref_intro = (
-        "Büromuz ortaklarının geçmişte ve günümüzde ulusal ve uluslararası ölçekte danışmanlık, avukatlık "
+        "Büromuzun geçmişte ve günümüzde ulusal ve uluslararası ölçekte danışmanlık, avukatlık "
         "ve yöneticilik düzeyinde hizmet sunduğu prestijli kurumlardan bazıları aşağıda sunulmuştur:"
     )
     flowables.append(Paragraph(ref_intro, body_style))

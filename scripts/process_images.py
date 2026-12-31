@@ -40,10 +40,3 @@ if __name__ == "__main__":
         process_image(levent_files[0], "assets/levent_polat.png")
     else:
         print("Source file for Levent Polat not found.")
-        
-    # Process Emre Durmus image
-    emre_files = glob.glob("emre durmus*")
-    if emre_files:
-        process_image(emre_files[0], "assets/emre_durmus.png")
-    else:
-        print("Source file for Emre Durmus not found.")
