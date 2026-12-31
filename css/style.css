@@ -606,9 +606,9 @@ img {
 /* --- Team Section --- */
 .team-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  margin-top: 2rem;
+  grid-template-columns: 1fr;
+  max-width: 900px;
+  margin: 2rem auto 0;
 }
 
 .team-card {
@@ -946,11 +946,6 @@ textarea.form-input:not(:placeholder-shown) ~ .form-label {
   }
   
   .trustee-highlight {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  
-  .team-grid {
     grid-template-columns: 1fr;
     gap: 3rem;
   }

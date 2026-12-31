@@ -11,6 +11,10 @@ from reportlab.pdfbase.ttfonts import TTFont
 # --- Register Fonts with Turkish Character Support ---
 FONT_REGULAR_PATH = '/System/Library/Fonts/Supplemental/Arial.ttf'
 FONT_BOLD_PATH = '/System/Library/Fonts/Supplemental/Arial Bold.ttf'
+if not os.path.exists(FONT_REGULAR_PATH):
+    # Linux: Liberation Sans is metric-compatible with Arial
+    FONT_REGULAR_PATH = '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+    FONT_BOLD_PATH = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
 
 try:
     pdfmetrics.registerFont(TTFont('Arial', FONT_REGULAR_PATH))
@@ -52,7 +56,7 @@ def draw_later(canvas, doc):
     # Header
     canvas.setFont('Arial', 8)
     canvas.setFillColor(colors.HexColor('#64748B'))
-    canvas.drawString(54, doc.pagesize[1] - 36, "POLAT & DURMUŞ HUKUK & DANIŞMANLIK")
+    canvas.drawString(54, doc.pagesize[1] - 36, "LEVENT POLAT HUKUK & DANIŞMANLIK")
     canvas.drawRightString(doc.pagesize[0] - 54, doc.pagesize[1] - 36, "ŞİRKETLER İÇİN KONKORDATO REHBERİ")
     
     # Header line (Gold)
@@ -173,7 +177,7 @@ def build_pdf(output_path):
         alignment=1,
         spaceAfter=6
     )
-    flowables.append(Paragraph("POLAT &amp; DURMUŞ", logo_style))
+    flowables.append(Paragraph("LEVENT POLAT", logo_style))
     
     logo_sub = ParagraphStyle(
         'CoverLogoSub',
@@ -194,7 +198,7 @@ def build_pdf(output_path):
     flowables.append(Spacer(1, 120))
     
     # Credentials at bottom
-    flowables.append(Paragraph("<b>Av. Levent Polat &amp; Av. Emre Durmuş</b><br/>Resmi Konkordato Komiserleri &amp; Uzman Arabulucular", cover_meta_style))
+    flowables.append(Paragraph("<b>Av. Levent Polat</b><br/>Resmi Konkordato Komiseri &amp; Uzman Arabulucu", cover_meta_style))
     flowables.append(Spacer(1, 10))
     flowables.append(Paragraph("İstanbul, 2026", cover_meta_style))
     
@@ -216,7 +220,7 @@ def build_pdf(output_path):
     flowables.append(Paragraph(intro_p1, body_style))
     
     intro_p2 = (
-        "Polat &amp; Durmuş Hukuk Bürosu; özel şirketlere, banka ve finans kurumlarına ile sigorta sektörüne "
+        "Levent Polat Hukuk Bürosu; özel şirketlere, banka ve finans kurumlarına ile sigorta sektörüne "
         "ulusal ve uluslararası standartlarda <b>'Önleyici ve Aktif Hukuk'</b> hizmeti sunan bağımsız bir hukuk bürosudur. "
         "Çeyrek asırlık köklü dava tecrübesi ile çok uluslu şirketlerdeki üst düzey hukuk yöneticiliği birikimini "
         "güç birliğine dönüştüren büromuz, ticari ihtilafları doğmadan bertaraf etmeyi ve kriz anlarında şirketleri "
@@ -230,7 +234,7 @@ def build_pdf(output_path):
     flowables.append(Paragraph("Resmi Konkordato Komiserliği Yetkinliğimiz", h1_style))
     
     trustee_p1 = (
-        "Bu süreçte şirketinizin en büyük güvencesi, her iki ortak avukatın da resmi <b>Konkordato Komiseri</b> yetkisine "
+        "Bu süreçte şirketinizin en büyük güvencesi, kurucu avukatımızın resmi <b>Konkordato Komiseri</b> yetkisine "
         "ve sertifikasyonuna sahip olmasıdır. Bu yetkinlik, süreci sıradan bir taraf vekili gibi değil, doğrudan "
         "'denetleyen ve karar veren merciin' perspektifiyle yönetmemizi sağlar."
     )
@@ -310,8 +314,7 @@ def build_pdf(output_path):
     # ==========================================
     flowables.append(Paragraph("Uzman Kadromuz", h1_style))
     
-    # Partner 1 info
-    flowables.append(Paragraph("<b>Av. Levent Polat (Kurucu Ortak)</b>", h2_style))
+    flowables.append(Paragraph("<b>Av. Levent Polat (Kurucu Avukat)</b>", h2_style))
     p1_bio = (
         "1978 doğumlu olup, 2001 yılında Marmara Üniversitesi Hukuk Fakültesi'nden mezun olmuştur. "
         "Marmara Üniversitesi Sosyal Bilimler Enstitüsü Kamu Hukuku Bölümünde Yüksek Lisans (LL.M.) "
@@ -322,18 +325,6 @@ def build_pdf(output_path):
         "aktif görev almaktadır."
     )
     flowables.append(Paragraph(p1_bio, body_style))
-    
-    # Partner 2 info
-    flowables.append(Paragraph("<b>Av. Emre Durmuş (Kurucu Ortak)</b>", h2_style))
-    p2_bio = (
-        "İstanbul Barosu'na kayıtlı olup, kurumsal şirketler hukuku, bankacılık ve finans hukuku ile "
-        "icra ve iflas mevzuatından kaynaklanan ticari uyuşmazlıklarda uzmanlaşmıştır. Adalet Bakanlığı "
-        "siciline kayıtlı resmi <b>Konkordato Komiseri</b> ve Uzman Arabulucudur. Likidite sıkışıklığı, haciz tehditleri "
-        "ve borç yapılandırma krizleri ile karşı karşıya kalan üretim tesislerinin finansal rehabilitasyon süreçlerini, "
-        "Konkordato Ön Projelerinin hazırlanmasını, komiser heyeti denetim süreçlerini ve alacaklı kurumlar nezdindeki "
-        "yasal oylama müzakerelerini yönetmektedir."
-    )
-    flowables.append(Paragraph(p2_bio, body_style))
     
     flowables.append(Spacer(1, 15))
     flowables.append(Paragraph("İletişim Bilgilerimiz", h1_style))
