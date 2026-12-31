@@ -67,41 +67,90 @@ function toggleTimeline(stageNumber) {
 }
 
 // Form submission handler
-function handleFormSubmit(event) {
+async function handleFormSubmit(event) {
   event.preventDefault();
-  
-  const name = document.getElementById('form-name').value;
-  const company = document.getElementById('form-company').value;
-  const email = document.getElementById('form-email').value;
-  const phone = document.getElementById('form-phone').value;
-  const message = document.getElementById('form-message').value;
-  
+
+  const form = document.getElementById('contact-form');
+  const button = document.getElementById('form-submit-button');
+  const value = (id) => document.getElementById(id).value.trim();
+  const data = {
+    name: value('form-name'),
+    company: value('form-company'),
+    email: value('form-email'),
+    phone: value('form-phone'),
+    message: value('form-message'),
+    website: value('form-website')
+  };
+
   // Basic validation
-  if (!name || !company || !email || !phone || !message) {
+  if (!data.name || !data.company || !data.email || !data.phone || !data.message) {
     alert('Lütfen tüm alanları doldurunuz.');
     return;
   }
-  
-  // Showcase success feedback
-  const form = document.getElementById('contact-form');
-  const originalHTML = form.innerHTML;
-  
-  form.innerHTML = `
-    <div style="text-align: center; padding: 3rem 1.5rem; color: var(--color-text-light);">
-      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1.5rem;">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-      </svg>
-      <h3 style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 1rem; color: var(--color-gold-light);">Başvurunuz Alınmıştır</h3>
-      <p style="font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 2rem;">
-        Sayın ${name}, ${company} firması için konkordato ön analiz talebiniz başarıyla kaydedilmiştir. Av. Levent Polat talebinizi inceleyerek en kısa sürede sizinle iletişime geçecektir.
-      </p>
-      <button type="button" class="btn btn-secondary" onclick="resetForm()" style="font-size: 0.8rem; padding: 0.6rem 1.5rem;">Yeni Başvuru Gönder</button>
-    </div>
+
+  const buttonText = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Gönderiliyor...';
+  document.getElementById('form-error').hidden = true;
+
+  let sent = false;
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(30000)
+    });
+    sent = response.ok;
+  } catch (err) {
+    sent = false;
+  }
+
+  button.disabled = false;
+  button.textContent = buttonText;
+
+  if (sent) {
+    showFormSuccess(form, data);
+  } else {
+    showFormError(data);
+  }
+}
+
+// Only shown after the server confirms that the e-mail was sent
+function showFormSuccess(form, data) {
+  const fields = Array.from(form.childNodes);
+  const panel = document.createElement('div');
+  panel.style.cssText = 'text-align: center; padding: 3rem 1.5rem; color: var(--color-text-light);';
+  panel.innerHTML = `
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1.5rem;">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <h3 style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 1rem; color: var(--color-gold-light);">Başvurunuz Alınmıştır</h3>
+    <p style="font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 2rem;"></p>
+    <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.6rem 1.5rem;">Yeni Başvuru Gönder</button>
   `;
-  
-  // Attach reset function to window to make it accessible
-  window.resetForm = function() {
-    form.innerHTML = originalHTML;
-  };
+  panel.querySelector('p').textContent =
+    `Sayın ${data.name}, ${data.company} firması için konkordato ön analiz talebiniz tarafımıza iletilmiştir. Av. Levent Polat talebinizi inceleyerek en kısa sürede sizinle iletişime geçecektir.`;
+  panel.querySelector('button').addEventListener('click', () => {
+    form.replaceChildren(...fields);
+    form.reset();
+  });
+  form.replaceChildren(panel);
+}
+
+// Keeps what the visitor typed and offers the same message as an e-mail draft
+function showFormError(data) {
+  const body = [
+    `Ad Soyad: ${data.name}`,
+    `Şirket: ${data.company}`,
+    `E-posta: ${data.email}`,
+    `Telefon: ${data.phone}`,
+    '',
+    // Long mailto links are cut off by some mail apps
+    data.message.slice(0, 1200)
+  ].join('\r\n');
+  document.getElementById('form-error-mail').href =
+    `mailto:avleventpolat@gmail.com?subject=${encodeURIComponent('Ön analiz başvurusu: ' + data.company)}&body=${encodeURIComponent(body)}`;
+  document.getElementById('form-error').hidden = false;
 }
