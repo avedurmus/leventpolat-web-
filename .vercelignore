@@ -1,0 +1,7 @@
+# Depoda kalan ama sitede yayınlanmaması gereken kaynak dosyalar.
+# Baştaki "/" yalnızca kök dizini kapsar; assets/ altındaki PDF'ler yayında kalır.
+/*.doc
+/*.docx
+/*.txt
+/*.pdf
+/scripts
